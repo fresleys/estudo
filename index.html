@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Estudo do Lucas</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1c2230; --border:#2a3038;
+    --txt:#e6edf3; --muted:#9da7b3; --accent:#3b82f6; --accent2:#22c55e;
+    --gold:#f5b301; --done:#16331f; --doneborder:#1f7a3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;padding-bottom:60px}
+  .hero{background:linear-gradient(135deg,#0f2a4d 0%,#13315c 50%,#0d1117 100%);padding:46px 20px 38px;text-align:center;border-bottom:1px solid var(--border)}
+  .hero h1{font-size:2.1rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+  .hero .sub{color:var(--muted);font-size:.98rem;max-width:680px;margin:0 auto 22px}
+  .quote{max-width:720px;margin:0 auto;background:rgba(245,179,1,.08);border:1px solid rgba(245,179,1,.35);border-left:4px solid var(--gold);border-radius:10px;padding:16px 20px;font-size:1.02rem;font-style:italic;color:#ffe9a8;text-align:left}
+  .quote strong{color:var(--gold);font-style:normal}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .progress-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0;position:sticky;top:10px;z-index:10;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+  .progress-top h2{font-size:1.05rem}
+  .pct{font-size:1.6rem;font-weight:800;color:var(--accent2)}
+  .bar{height:14px;background:#0a0e14;border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .4s ease;border-radius:20px}
+  .meta{display:flex;gap:18px;margin-top:12px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+  .reset{margin-top:12px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:.78rem;cursor:pointer}
+  .reset:hover{border-color:#c2410c;color:#fb923c}
+  .month{margin:30px 0 8px}
+  .month-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .month-num{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+  .month-head h2{font-size:1.3rem}
+  .month-head .goal{color:var(--muted);font-size:.85rem}
+  .mbar{height:6px;background:#0a0e14;border-radius:10px;overflow:hidden;margin:8px 0 14px}
+  .mbar-fill{height:100%;width:0;background:var(--accent2);transition:width .4s}
+  .task{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px 15px;margin-bottom:10px;transition:.2s;align-items:flex-start}
+  .task:hover{border-color:#3a4452}
+  .task.done{background:var(--done);border-color:var(--doneborder)}
+  .task.done .t-title{text-decoration:line-through;color:var(--muted)}
+  .cbox{flex-shrink:0;margin-top:2px;width:22px;height:22px;cursor:pointer;accent-color:var(--accent2)}
+  .t-body{flex:1;min-width:0}
+  .t-title{font-weight:600;font-size:.98rem}
+  .t-prov{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+  .p-ms{background:#0a3d62;color:#7cc0ff}.p-fcc{background:#1a3a1a;color:#86efac}.p-harvard{background:#3d1a1a;color:#fca5a5}
+  .p-yt{background:#3d0a0a;color:#ff9b9b}.p-khan{background:#1a3a35;color:#7ee7d4}.p-proj{background:#3a2a0a;color:#f5d27a}
+  .t-desc{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .t-link{display:inline-block;margin-top:7px;font-size:.84rem;color:var(--accent);text-decoration:none;border:1px solid #1e3a5f;padding:4px 11px;border-radius:7px}
+  .t-link:hover{background:#11243d}
+  .cert{font-size:.72rem;color:var(--gold);margin-top:6px;display:block}
+  .t-tempo{font-size:.82rem;color:#9fd0ff;background:rgba(59,130,246,.08);border-left:3px solid var(--accent);border-radius:6px;padding:6px 10px;margin-top:8px}
+  .t-dica{font-size:.82rem;color:#cdeccf;background:rgba(34,197,94,.07);border-left:3px solid var(--accent2);border-radius:6px;padding:6px 10px;margin-top:6px}
+  .t-tempo b,.t-dica b{color:#fff}
+  .t-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .t-notebtn{background:transparent;border:1px solid #3a2f55;color:#c4b5fd;font-size:.84rem;padding:4px 11px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .t-notebtn:hover{background:#1e1733;border-color:#7c5cd6}
+  .note-dot{color:var(--gold);font-size:.7rem;vertical-align:middle}
+  .note-area{margin-top:10px}
+  .note-input{width:100%;min-height:80px;resize:vertical;background:#0a0e14;border:1px solid #34304a;border-radius:8px;color:var(--txt);padding:10px;font-family:inherit;font-size:.9rem;line-height:1.5}
+  .note-input:focus{outline:none;border-color:#7c5cd6;box-shadow:0 0 0 2px rgba(124,92,214,.2)}
+  .note-save{font-size:.72rem;color:var(--muted);margin-top:5px;text-align:right}
+  .final{background:linear-gradient(135deg,#13315c,#0d1117);border:1px solid var(--gold);border-radius:14px;padding:24px;margin:36px 0;text-align:center}
+  .final h3{color:var(--gold);margin-bottom:8px}
+  .final p{color:var(--muted);font-size:.92rem}
+  .celebrate{display:none;text-align:center;background:rgba(34,197,94,.1);border:1px solid var(--accent2);border-radius:12px;padding:18px;margin-top:14px;color:#86efac;font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📊 Plano de Estudo do Lucas</h1>
+  <p class="sub">Do zero ao Engenheiro de Dados Cloud (Microsoft Azure / Fabric) em 6 meses — 100% gratuito, com certificados reconhecidos.</p>
+  <div class="quote">
+    <strong>Lucas, lê isto sempre que bater o cansaço:</strong><br>
+    Cada aula que você concluir aqui não é só estudo — é o futuro da sua casa sendo construído. Seu pai e sua mãe acordam cedo e se esforçam acreditando em você. Você não precisa ser o mais inteligente da sala, precisa ser o que <strong>não desiste</strong>. Daqui a 6 meses você vai olhar pra trás e perceber que mudou a história da sua família. Um check de cada vez. Bora. 🚀
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="progress-box">
+    <div class="progress-top">
+      <h2>Seu progresso geral</h2>
+      <span class="pct" id="pct">0%</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="meta">
+      <span>✅ <b id="doneCount">0</b> de <b id="totalCount">0</b> tarefas</span>
+      <span>🔥 Continue firme!</span>
+    </div>
+    <button class="reset" id="resetBtn">↺ Zerar progresso</button>
+    <div class="celebrate" id="celebrate">🎉 PARABÉNS LUCAS! Você concluiu o plano inteiro. Sua família tem muito orgulho de você!</div>
+  </div>
+
+  <div id="plan"></div>
+
+  <div class="final">
+    <h3>🎯 Depois dos 6 meses</h3>
+    <p>Você terá: fundamentos de programação (Python e SQL), domínio de banco de dados, Power BI, fundamentos de nuvem (DP-900), engenharia de dados no Microsoft Fabric (caminho DP-700) e <b>vários projetos de portfólio no GitHub</b>. Próximo passo: candidatar-se a vagas de Analista de Dados Júnior e estágios em Nuvem, e agendar o exame DP-900 (gratuito por meio de vouchers de eventos da Microsoft).</p>
+  </div>
+
+</div>
+
+<footer>Plano montado em junho/2026 • Marque cada item e use o botão 📝 para anotar sua evolução — tudo fica salvo neste navegador.</footer>
+
+<script>
+const PLAN = [
+  {
+    month:1, title:"Fundamentos: Lógica e Computação", goal:"Entender como o computador pensa e dar os primeiros passos na programação.",
+    tasks:[
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Curso de Lógica de Programação — Curso em Vídeo (Gustavo Guanabara)",desc:"Comece por aqui. O melhor curso de lógica em português, do zero absoluto. Assista e refaça os exemplos.",tempo:"~12h de vídeo • cerca de 2 semanas (1h/dia)",dica:"Pause o vídeo a cada exercício e tente fazer ANTES de ver a resposta. Errar faz parte — é assim que o cérebro aprende a programar. Refaça os exemplos com suas próprias palavras.",link:"https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV"},
+      {p:"khan",pl:"Khan Academy (PT-BR)",title:"Reforço de Matemática (Álgebra e Lógica)",desc:"30 minutos por dia. A área de dados exige um raciocínio matemático básico bem firme.",tempo:"30 min/dia • contínuo ao longo do mês",dica:"Não tente decorar fórmulas. Faça os exercícios da própria plataforma — a Khan corrige na hora e mostra onde você errou. Constância vale mais que intensidade aqui.",link:"https://pt.khanacademy.org/math"},
+      {p:"harvard",pl:"Harvard (legendas PT)",title:"CS50x 2026 — Introdução à Ciência da Computação",desc:"Material de elite mundial. Ative as legendas em português no YouTube. Assista 1 aula por semana, no seu ritmo.",tempo:"~25h no total • 1 aula por semana",dica:"Ative as legendas em PT (ícone de engrenagem no YouTube). É denso: assista uma vez sem pausar para ter a visão geral, depois reveja anotando. Não precisa entender 100% de C — foque na lógica.",link:"https://www.freecodecamp.org/news/harvard-cs50-2026-free-computer-science-university-course/",cert:"🏅 Certificado gratuito em cs50.edx.org"},
+      {p:"proj",pl:"Projeto",title:"Mini-projeto: criar uma calculadora no Scratch",desc:"Seu primeiro item de portfólio. Tire um print e guarde numa pasta chamada 'portfolio'.",tempo:"~3h • um fim de semana",dica:"Não busque perfeição: faça funcionar primeiro, melhore depois. Tire um print do resultado e anote no campo abaixo o que você aprendeu fazendo.",link:"https://scratch.mit.edu/"}
+    ]
+  },
+  {
+    month:2, title:"Programação com Python", goal:"Dominar a principal linguagem de dados e Inteligência Artificial.",
+    tasks:[
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Curso de Python 3 — Mundo 1, 2 e 3 (Curso em Vídeo)",desc:"Curso de Python mais querido do Brasil, do básico ao intermediário, em português. São 3 'mundos' completos.",tempo:"~40h de vídeo + prática • o mês inteiro",dica:"Tenha o Python aberto enquanto assiste e digite TODO código junto com o professor. Programação se aprende com os dedos, não só com os olhos. Nunca pule um 'mundo'.",link:"https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6"},
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Exercícios de Python 3 — mais de 100 desafios resolvidos",desc:"Praticar é o que fixa o aprendizado. Tente resolver antes de ver a resposta do professor.",tempo:"~15h • em paralelo com as aulas",dica:"Regra de ouro: tente o desafio por no mínimo 15 minutos sozinho antes de ver a solução. A dificuldade que você sente agora é exatamente o músculo crescendo.",link:"https://www.youtube.com/playlist?list=PLHz_AreHm4dm6wYOIW20Nyg12TAjmMGT-"},
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Tudo de Pandas para Python — análise de dados (didática suprema)",desc:"Introdução ao Pandas, a biblioteca que é o coração da análise de dados em Python.",tempo:"~4h • 3 a 4 dias",dica:"Use o Google Colab (não precisa instalar nada) para acompanhar. Refaça os exemplos com uma base de dados diferente da do professor — é aí que o conhecimento gruda.",link:"https://www.youtube.com/watch?v=TMfMkgLkeBQ"},
+      {p:"proj",pl:"Projeto",title:"Projeto de portfólio: analisar um CSV com Pandas",desc:"Baixe uma base de dados do Kaggle, leia com Pandas e gere 3 gráficos. Suba no GitHub.",tempo:"~5h • um fim de semana",dica:"Escolha um tema que VOCÊ gosta (futebol, games, música). Curiosidade pelo assunto faz você aprender o dobro. Escreva um parágrafo explicando o que descobriu nos dados.",link:"https://www.kaggle.com/datasets"}
+    ]
+  },
+  {
+    month:3, title:"Banco de Dados e SQL", goal:"Falar a língua dos dados: SQL é obrigatório para a carreira.",
+    tasks:[
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Curso Completo de SQL com SQL Server — do Básico ao Avançado",desc:"Foco no SQL Server (ecossistema Microsoft), totalmente em português. Acompanhe escrevendo as consultas.",tempo:"~10h de vídeo + prática • 2 semanas",dica:"Instale o SQL Server Express (gratuito) e escreva CADA consulta você mesmo. Não copie e cole — digitar fixa a sintaxe. Comece simples (SELECT) e suba aos poucos.",link:"https://www.youtube.com/watch?v=KOhd3R5kLks"},
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Curso Básico de SQL para Análise de Dados (Programação Dinâmica)",desc:"Excelente playlist focada em extrair informações de bancos de dados. Ótimo complemento.",tempo:"~6h • 1 semana",dica:"Foque nos JOINs e no GROUP BY — são os comandos que você mais vai usar na vida real. Repita cada exemplo até conseguir escrever de cabeça.",link:"https://www.youtube.com/playlist?list=PL5TJqBvpXQv5n1N15kcK1m9oKJm_cv-m6"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha: explorar dados relacionais no Azure",desc:"Trilha oficial gratuita em português. Conecta o SQL ao mundo Microsoft e à nuvem.",tempo:"~4h • alguns dias",dica:"A Microsoft Learn marca seu progresso sozinha quando você loga com uma conta gratuita. Faça os 'Verificações de conhecimento' ao fim de cada módulo — são quizes que mostram o que faltou.",link:"https://learn.microsoft.com/pt-br/training/paths/azure-data-fundamentals-explore-relational-data/"},
+      {p:"proj",pl:"Projeto",title:"Projeto de portfólio: modelar o banco de uma loja",desc:"Crie tabelas (clientes, produtos, pedidos), insira dados e escreva 10 consultas. Suba o arquivo .sql no GitHub.",tempo:"~5h • um fim de semana",dica:"Desenhe as tabelas no papel ANTES de escrever o código. Pense: o que uma loja precisa guardar? Esse desenho (modelagem) é o que separa um iniciante de um profissional.",link:"https://www.sqlitetutorial.net/"}
+    ]
+  },
+  {
+    month:4, title:"Business Intelligence e Power BI", goal:"Transformar dados em painéis e decisões — uma habilidade muito requisitada.",
+    tasks:[
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha: Analista de Dados com Power BI (PL-300)",desc:"Trilha oficial e gratuita em português. Modelar, visualizar e analisar dados.",tempo:"~10h • 2 semanas",dica:"Faça a trilha com o Power BI aberto numa segunda janela, reproduzindo cada passo. Teoria sem prática some da cabeça em 2 dias.",link:"https://learn.microsoft.com/pt-br/training/courses/pl-300t00",cert:"🏅 Prepara para a certificação PL-300"},
+      {p:"yt",pl:"YouTube (PT-BR)",title:"Curso de Power BI do Zero (Hashtag Treinamentos)",desc:"Curso completo em português, do zero ao primeiro painel. Acompanhe construindo junto.",tempo:"~5h • 1 semana",dica:"Construa o MESMO painel que o professor enquanto assiste. Depois mude as cores e os gráficos do seu jeito — personalizar te força a entender o que cada botão faz.",link:"https://www.youtube.com/watch?v=jDksWh4Wf-c"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Introdução ao Power BI (módulo prático)",desc:"Baixe o Power BI Desktop (gratuito) e siga os laboratórios práticos passo a passo.",tempo:"~2h • 1 a 2 dias",dica:"O Power BI Desktop é 100% gratuito e roda no Windows. Salve seus arquivos .pbix numa pasta organizada — eles vão virar peças do seu portfólio.",link:"https://learn.microsoft.com/pt-br/training/modules/get-started-with-power-bi/"},
+      {p:"proj",pl:"Projeto",title:"Projeto de portfólio: painel de vendas no Power BI",desc:"Use uma base real, crie um painel interativo, publique e compartilhe o link no seu LinkedIn.",tempo:"~6h • um fim de semana",dica:"Capriche no visual: um painel bonito chama recrutador. Publique no LinkedIn com um texto curto contando o que você analisou. Esse é o tipo de post que rende entrevista.",link:"https://www.kaggle.com/datasets"}
+    ]
+  },
+  {
+    month:5, title:"Fundamentos de Nuvem (Azure)", goal:"Entrar no mundo da nuvem — onde os dados vivem hoje.",
+    tasks:[
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha AZ-900 — Fundamentos do Microsoft Azure",desc:"O primeiro passo oficial em nuvem, em português. Conceitos de nuvem, serviços e segurança.",tempo:"~8h • 1,5 semana",dica:"É bastante teoria. Estude em blocos de 45 min com 10 min de pausa (técnica Pomodoro). Faça resumos com suas palavras no campo de anotações abaixo.",link:"https://learn.microsoft.com/pt-br/training/courses/az-900t00",cert:"🏅 Prepara para a certificação AZ-900"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha DP-900 — Fundamentos de Dados no Azure",desc:"Sua certificação-chave. Dados relacionais, não relacionais e analytics na nuvem.",tempo:"~8h • 1,5 semana",dica:"Esta é a trilha mais importante até aqui. Refaça as 'Verificações de conhecimento' até acertar tudo — elas têm o mesmo estilo das perguntas da prova real.",link:"https://learn.microsoft.com/pt-br/training/courses/dp-900t00",cert:"🏅 Prepara para a certificação DP-900 (a mais importante até aqui)"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Laboratórios práticos do DP-900 (ambiente gratuito)",desc:"Use o ambiente gratuito da Microsoft para praticar sem precisar de cartão de crédito.",tempo:"~3h • alguns dias",dica:"Praticar clicando no Azure real fixa muito mais que ler. Não tenha medo de explorar a interface — no ambiente gratuito você não quebra nada.",link:"https://learn.microsoft.com/pt-br/credentials/certifications/azure-data-fundamentals/"},
+      {p:"proj",pl:"Marco",title:"Marco: agendar o exame DP-900",desc:"Procure vouchers gratuitos nos eventos da Microsoft (os Virtual Training Days costumam dar desconto ou voucher). Essa certificação abre portas.",tempo:"Prova de ~45 min • agende quando se sentir pronto",dica:"Faça simulados gratuitos antes (procure 'DP-900 practice assessment' no site da Microsoft). Só agende a prova quando estiver acertando 80%+ nos simulados.",link:"https://www.microsoft.com/pt-br/trainingdays"}
+    ]
+  },
+  {
+    month:6, title:"Engenharia de Dados (Microsoft Fabric / DP-700)", goal:"Chegar ao nível profissional: pipelines, lakehouse e analytics na nuvem.",
+    tasks:[
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha DP-700 — Engenharia de Dados com Microsoft Fabric",desc:"Caminho oficial do Engenheiro de Dados (substituiu o antigo DP-203). Spark, pipelines e lakehouse.",tempo:"~15h • 2 a 3 semanas",dica:"É o conteúdo mais avançado do plano — vá com calma e reveja o que não entender. Aqui se junta tudo: Python, SQL e nuvem. Se travar, volte ao módulo anterior sem culpa.",link:"https://learn.microsoft.com/pt-br/training/courses/dp-700t00",cert:"🏅 Prepara para Microsoft Certified: Fabric Data Engineer Associate"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Módulo: introdução ao analytics de ponta a ponta no Fabric",desc:"Entenda o OneLake, o Lakehouse e a arquitetura Medallion na prática.",tempo:"~4h • alguns dias",dica:"Use a avaliação gratuita do Microsoft Fabric para mexer na ferramenta de verdade. Desenhe a arquitetura Medallion (bronze/prata/ouro) no papel para fixar o conceito.",link:"https://learn.microsoft.com/pt-br/training/paths/get-started-fabric/"},
+      {p:"ms",pl:"Microsoft Learn (PT-BR)",title:"Trilha AI-900 — Fundamentos de Inteligência Artificial",desc:"Ganhe a base de IA e Machine Learning que complementa o perfil de dados.",tempo:"~6h • 1 semana",dica:"Conteúdo mais leve e curioso — bom para fechar os 6 meses com fôlego. Foque em entender os conceitos, não em decorar nomes de serviços.",link:"https://learn.microsoft.com/pt-br/training/courses/ai-900t00",cert:"🏅 Prepara para a certificação AI-900"},
+      {p:"proj",pl:"Projeto",title:"Projeto final de portfólio: pipeline de dados de ponta a ponta",desc:"Ingestão, transformação (PySpark), Lakehouse e painel no Power BI. Documente no GitHub com um bom README. É este projeto que vai te conseguir o estágio.",tempo:"~10h • 1 a 2 semanas",dica:"Este é o projeto que vai abrir as portas. Capriche no README (explique o problema, o que fez e o resultado). Grave um vídeo curto de 2 min mostrando o painel e poste no LinkedIn.",link:"https://github.com/"}
+    ]
+  }
+];
+
+const STORAGE_KEY = "plano_lucas_v1";
+const NOTES_KEY = "plano_lucas_notes_v1";
+let state = {};
+let notes = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
+try { notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; } catch(e){ notes = {}; }
+
+const planEl = document.getElementById('plan');
+let totalTasks = 0;
+
+PLAN.forEach((m, mi) => {
+  const monthDiv = document.createElement('div');
+  monthDiv.className = 'month';
+  monthDiv.innerHTML = `
+    <div class="month-head">
+      <div class="month-num">${m.month}</div>
+      <div>
+        <h2>${m.title}</h2>
+        <div class="goal">🎯 ${m.goal}</div>
+      </div>
+    </div>
+    <div class="mbar"><div class="mbar-fill" id="mbar-${mi}"></div></div>
+  `;
+  m.tasks.forEach((t, ti) => {
+    totalTasks++;
+    const id = `t-${mi}-${ti}`;
+    const noteId = `n-${mi}-${ti}`;
+    const checked = state[id] ? 'checked' : '';
+    const savedNote = (notes[noteId] || '').replace(/"/g,'&quot;');
+    const hasNote = notes[noteId] && notes[noteId].trim().length > 0;
+    const taskDiv = document.createElement('div');
+    taskDiv.className = 'task' + (state[id] ? ' done' : '');
+    taskDiv.id = 'box-'+id;
+    taskDiv.innerHTML = `
+      <input type="checkbox" class="cbox" id="${id}" ${checked}>
+      <div class="t-body">
+        <div class="t-title">${t.title}<span class="t-prov p-${t.p}">${t.pl}</span></div>
+        <div class="t-desc">${t.desc}</div>
+        ${t.tempo ? `<div class="t-tempo">⏱️ <b>Dedicação:</b> ${t.tempo}</div>` : ''}
+        ${t.dica ? `<div class="t-dica">💡 <b>Como absorver melhor:</b> ${t.dica}</div>` : ''}
+        ${t.cert ? `<span class="cert">${t.cert}</span>` : ''}
+        <div class="t-actions">
+          <a class="t-link" href="${t.link}" target="_blank" rel="noopener">🔗 Acessar conteúdo</a>
+          <button class="t-notebtn" data-note="${noteId}">📝 Minhas anotações${hasNote ? ' <span class="note-dot">●</span>' : ''}</button>
+        </div>
+        <div class="note-area" id="area-${noteId}" style="display:none">
+          <textarea class="note-input" id="${noteId}" placeholder="Registre aqui sua evolução: o que aprendeu, dúvidas, onde parou, links úteis...">${savedNote}</textarea>
+          <div class="note-save" id="status-${noteId}">Salvo automaticamente ✓</div>
+        </div>
+      </div>
+    `;
+    monthDiv.appendChild(taskDiv);
+  });
+  planEl.appendChild(monthDiv);
+});
+
+document.getElementById('totalCount').textContent = totalTasks;
+
+function update(){
+  let done = 0;
+  PLAN.forEach((m, mi) => {
+    let mDone = 0;
+    m.tasks.forEach((t, ti) => {
+      const id = `t-${mi}-${ti}`;
+      if(state[id]){ done++; mDone++; }
+    });
+    const mbar = document.getElementById('mbar-'+mi);
+    if(mbar) mbar.style.width = ((mDone/m.tasks.length)*100)+'%';
+  });
+  const pct = totalTasks ? Math.round((done/totalTasks)*100) : 0;
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('barFill').style.width = pct+'%';
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('celebrate').style.display = (done===totalTasks && totalTasks>0) ? 'block':'none';
+}
+
+planEl.addEventListener('change', e => {
+  if(e.target.classList.contains('cbox')){
+    const id = e.target.id;
+    state[id] = e.target.checked;
+    document.getElementById('box-'+id).classList.toggle('done', e.target.checked);
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(err){}
+    update();
+  }
+});
+
+// Abrir/fechar área de anotações
+planEl.addEventListener('click', e => {
+  const btn = e.target.closest('.t-notebtn');
+  if(btn){
+    const noteId = btn.getAttribute('data-note');
+    const area = document.getElementById('area-'+noteId);
+    const open = area.style.display === 'none' || !area.style.display;
+    area.style.display = open ? 'block' : 'none';
+    if(open){ document.getElementById(noteId).focus(); }
+  }
+});
+
+// Salvar anotações automaticamente enquanto digita
+let noteTimers = {};
+planEl.addEventListener('input', e => {
+  if(e.target.classList.contains('note-input')){
+    const noteId = e.target.id;
+    notes[noteId] = e.target.value;
+    const status = document.getElementById('status-'+noteId);
+    status.textContent = 'Salvando…';
+    clearTimeout(noteTimers[noteId]);
+    noteTimers[noteId] = setTimeout(() => {
+      try{ localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); }catch(err){}
+      status.textContent = 'Salvo automaticamente ✓';
+      // atualiza o pontinho indicador no botão
+      const btn = planEl.querySelector(`.t-notebtn[data-note="${noteId}"]`);
+      if(btn){
+        const has = notes[noteId] && notes[noteId].trim().length > 0;
+        btn.innerHTML = '📝 Minhas anotações' + (has ? ' <span class="note-dot">●</span>' : '');
+      }
+    }, 500);
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(confirm('Tem certeza que quer zerar TODO o progresso? (As suas anotações serão mantidas.)')){
+    state = {};
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(err){}
+    document.querySelectorAll('.cbox').forEach(c => c.checked = false);
+    document.querySelectorAll('.task').forEach(t => t.classList.remove('done'));
+    update();
+  }
+});
+
+update();
+</script>
+</body>
+</html>
